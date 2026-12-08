@@ -96,6 +96,11 @@
   .steps .media { aspect-ratio: 9 / 15; }
   .finished { aspect-ratio: 16 / 8; margin-top: 16px; }
 
+  .contact-list { margin: 4px 0 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+  .contact-list div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
+  .contact-list dt { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 2px; }
+  .contact-list dd { margin: 0; overflow-wrap: anywhere; }
+  .footer-contact { display: flex; flex-direction: column; gap: 4px; }
   footer { border-top: 1px solid var(--rule); padding: 40px 0 56px; }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px; color: var(--muted); }
 
@@ -141,6 +146,11 @@
         <a href="#autotuner"><span class="n">01</span><span class="t">AutoTuner</span><span class="s">Fall 2026</span></a>
         <a href="#gokart"><span class="n">02</span><span class="t">Custom Go-Kart</span><span class="s">Summer 2026</span></a>
       </div>
+      <dl class="contact-list">
+        <div><dt>SCHOOL</dt><dd><a href="mailto:gonzalez.a4@northeastern.edu">gonzalez.a4@northeastern.edu</a></dd></div>
+        <div><dt>PERSONAL</dt><dd><a href="mailto:andrewgonzalez16@icloud.com">andrewgonzalez16@icloud.com</a></dd></div>
+        <div><dt>PHONE</dt><dd><a href="tel:+19083340186">(908) 334-0186</a></dd></div>
+      </dl>
     </div>
     <div class="hero-media">
       <div class="media wide"><img src="media/gokart-final.jpg" alt="Finished custom go-kart on a shop table" style="object-position: 50% 60%"></div>
@@ -325,7 +335,11 @@
 <footer id="contact">
   <div class="wrap">
     <span>Andrew Gonzalez · Mechanical Engineering, Northeastern University</span>
-    <a href="mailto:gonzalez.a4@northeastern.edu">gonzalez.a4@northeastern.edu</a>
+    <span class="footer-contact">
+      <span>School: <a href="mailto:gonzalez.a4@northeastern.edu">gonzalez.a4@northeastern.edu</a></span>
+      <span>Personal: <a href="mailto:andrewgonzalez16@icloud.com">andrewgonzalez16@icloud.com</a></span>
+      <span>Phone: <a href="tel:+19083340186">(908) 334-0186</a></span>
+    </span>
   </div>
 </footer>
 
