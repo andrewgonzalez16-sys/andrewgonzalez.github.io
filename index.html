@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrew Gonzalez | Engineering Portfolio</title>
+<meta name="description" content="Engineering portfolio of Andrew Gonzalez, mechanical engineering student at Northeastern University: the AutoTuner and a custom electric go-kart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F4F3EF; --ink: #16191D; --body: #2B3036; --muted: #5A6068;
+    --rule: #C9C7C0; --accent: #1F5FAD; --white: #FFFFFF;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --head: 'Space Grotesk', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: Inter, system-ui, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  img, video { display: block; max-width: 100%; }
+  a { color: var(--accent); }
+  a:hover { color: #174A87; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(244,243,239,0.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+  .brand { font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em; color: var(--ink); text-decoration: none; }
+  nav ul { list-style: none; display: flex; gap: 24px; margin: 0; padding: 0; font-size: 15px; }
+  nav ul a { color: var(--body); text-decoration: none; }
+  nav ul a:hover { color: var(--accent); }
+
+  .label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; }
+  .caption { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+  h1, h2, h3 { font-family: var(--head); letter-spacing: -0.02em; margin: 0; }
+  h1 { font-size: clamp(48px, 8vw, 84px); line-height: 0.98; font-weight: 700; }
+  h2 { font-size: clamp(40px, 6vw, 60px); line-height: 1; font-weight: 700; }
+  h3 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1; font-weight: 700; }
+  h4 { font-family: var(--head); font-weight: 500; font-size: 19px; margin: 0; letter-spacing: -0.01em; }
+  p { margin: 0; color: var(--body); }
+  .lede { font-size: 19px; line-height: 1.5; }
+  .rule { width: 56px; height: 4px; background: var(--accent); }
+
+  .media { border-radius: 6px; overflow: hidden; background: #DDDBD4; }
+  .media img, .media video { width: 100%; height: 100%; object-fit: cover; }
+  .cad { background: var(--white); border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 18px; overflow: hidden; }
+  .cad img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+
+  header.hero { padding: 72px 0 88px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; }
+  .hero-text { display: flex; flex-direction: column; gap: 22px; }
+  .hero-sub { font-size: 20px; color: var(--body); line-height: 1.45; }
+  .contact { display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; }
+  .hero-media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .hero-media .wide { grid-column: span 2; aspect-ratio: 16 / 9; }
+  .hero-media .tall { aspect-ratio: 4 / 5; }
+  .toc { display: flex; flex-direction: column; margin-top: 8px; }
+  .toc a { display: grid; grid-template-columns: 44px 1fr auto; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
+  .toc a:last-child { border-bottom: 1px solid var(--rule); }
+  .toc a:hover .t { color: var(--accent); }
+  .toc .n { font-family: var(--mono); font-size: 14px; color: var(--accent); }
+  .toc .t { font-family: var(--head); font-weight: 500; font-size: 21px; }
+  .toc .s { font-size: 14px; color: var(--muted); }
+
+  section.project { padding: 88px 0; border-top: 1px solid var(--rule); }
+  .sub { margin-top: 88px; }
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: start; }
+  .stack { display: flex; flex-direction: column; gap: 18px; }
+  .specs { border-top: 1px solid var(--rule); margin-top: 4px; }
+  .specs div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+  .specs dt { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 2px; }
+  .specs dd { margin: 0; }
+  .callout { background: var(--white); border: 1px solid var(--rule); border-radius: 6px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .callout p { font-size: 15px; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .pair .media { aspect-ratio: 9 / 14; }
+  .cad-wide { aspect-ratio: 16 / 8; margin-top: 16px; }
+
+  .head-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: end; margin-bottom: 28px; }
+  .protos { aspect-ratio: 1600 / 655; }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 32px; }
+  .card { display: flex; flex-direction: column; gap: 10px; }
+  .card .cad { aspect-ratio: 4 / 3; }
+  .card p { font-size: 14px; }
+  .ver { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.08em; }
+
+  .build { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; }
+  .adapter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .adapter .big { grid-column: span 2; aspect-ratio: 16 / 9; }
+  .adapter .small { aspect-ratio: 4 / 3; }
+  .grid4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .grid4 .media { aspect-ratio: 4 / 5; }
+
+  .hero-photo { aspect-ratio: 16 / 10; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .steps .media { aspect-ratio: 9 / 15; }
+  .finished { aspect-ratio: 16 / 8; margin-top: 16px; }
+
+  footer { border-top: 1px solid var(--rule); padding: 40px 0 56px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .hero-grid, .split, .head-row, .build { grid-template-columns: 1fr; gap: 32px; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    header.hero { padding: 48px 0 64px; }
+    section.project { padding: 64px 0; }
+    .sub { margin-top: 64px; }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 18px; }
+    nav ul { gap: 16px; font-size: 14px; }
+    .cards, .steps { grid-template-columns: 1fr; }
+    .steps .media { aspect-ratio: 4 / 5; }
+    .specs div { grid-template-columns: 96px minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">ANDREW GONZALEZ</a>
+    <ul>
+      <li><a href="#autotuner">AutoTuner</a></li>
+      <li><a href="#gokart">Go-Kart</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <div class="label">Engineering Portfolio · 2026</div>
+      <h1>Andrew Gonzalez</h1>
+      <p class="hero-sub">Mechanical Engineering Student<br>Northeastern University</p>
+      <div class="rule" aria-hidden="true"></div>
+      <p>Two hands-on team projects, each taken to a working build: a guitar tuner that turns its own pegs, and a ride-on electric go-kart.</p>
+      <div class="toc">
+        <a href="#autotuner"><span class="n">01</span><span class="t">AutoTuner</span><span class="s">Fall 2026</span></a>
+        <a href="#gokart"><span class="n">02</span><span class="t">Custom Go-Kart</span><span class="s">Summer 2026</span></a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="media wide"><img src="media/gokart-final.jpg" alt="Finished custom go-kart on a shop table" style="object-position: 50% 60%"></div>
+      <div class="media tall"><img src="media/autotuner-final.jpg" alt="Final AutoTuner with blue, white and red buttons"></div>
+      <div class="cad tall"><img src="media/cad-final-vertical.png" alt="CAD render of the final AutoTuner enclosure"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="project" id="autotuner">
+  <div class="wrap">
+    <div class="split">
+      <div class="stack">
+        <div class="label">Project 01 · GE 1501 Cornerstone of Engineering 1 · Fall 2026</div>
+        <h2>AutoTuner</h2>
+        <p class="lede">A handheld device that clips onto a guitar's tuning peg and turns it for you, tuning the strings to the chord the user picks.</p>
+        <dl class="specs">
+          <div><dt>TEAM</dt><dd>The Wild Kratts, a student design team</dd></div>
+          <div><dt>CONTROLLER</dt><dd>Raspberry Pi Pico microcontroller</dd></div>
+          <div><dt>ACTUATOR</dt><dd>Continuous-rotation servo</dd></div>
+          <div><dt>COUPLER</dt><dd>3D-printed tuning peg adapter</dd></div>
+          <div><dt>INTERFACE</dt><dd>Three push buttons</dd></div>
+          <div><dt>POWER</dt><dd>Rechargeable battery pack</dd></div>
+          <div><dt>TOOLS</dt><dd>Onshape CAD, 3D printing, breadboard prototyping</dd></div>
+        </dl>
+        <div class="callout">
+          <div class="label">My role</div>
+          <p>Handled the CAD design for the whole project: modeled the enclosure in Onshape, then printed and fit-tested each version.</p>
+        </div>
+      </div>
+      <div>
+        <div class="pair">
+          <figure style="margin: 0">
+            <div class="media"><video src="media/autotuner-demo.mp4" poster="media/autotuner-demo.jpg" autoplay muted loop playsinline aria-label="Video: early AutoTuner prototype turning a guitar tuning peg"></video></div>
+            <figcaption class="caption">DEMO · Early prototype turning a peg</figcaption>
+          </figure>
+          <figure style="margin: 0">
+            <div class="media"><img src="media/autotuner-final.jpg" alt="Final AutoTuner with three buttons"></div>
+            <figcaption class="caption">FINAL VERSION</figcaption>
+          </figure>
+        </div>
+        <figure style="margin: 0">
+          <div class="cad cad-wide"><img src="media/cad-final-assembly.png" alt="CAD render of the assembled final enclosure with servo and peg adapter"></div>
+          <figcaption class="caption">FINAL ASSEMBLY · ONSHAPE CAD</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="head-row">
+        <div class="stack" style="gap: 10px">
+          <div class="label">Design iterations</div>
+          <h3>From cardboard to final print</h3>
+        </div>
+        <p>Each version was modeled in Onshape, 3D printed, and fitted around the real electronics. Whatever didn't fit or work shaped the next print.</p>
+      </div>
+      <figure style="margin: 0">
+        <div class="media protos"><img src="media/autotuner-prototypes.jpg" alt="All AutoTuner prototypes laid out in order on a desk"></div>
+        <figcaption class="caption">EVERY PHYSICAL PROTOTYPE · cardboard mock-up (left) through printed V1–V4 to the final version (right)</figcaption>
+      </figure>
+      <div class="cards">
+        <div class="card">
+          <div class="cad"><img src="media/cad-v1-shell.png" alt="Onshape CAD of the version 1 shell"></div>
+          <div class="ver">V1</div>
+          <h4>One long shell</h4>
+          <p>Sized for a full breadboard and the Pico, with a slide-on lid held by hook latches.</p>
+        </div>
+        <div class="card">
+          <div class="cad"><img src="media/cad-v2-shell.png" alt="CAD of version 2: shell split into two bays"></div>
+          <div class="ver">V2</div>
+          <h4>Two bays</h4>
+          <p>Split into a servo bay and an electronics bay. The lid gained three button cut-outs.</p>
+        </div>
+        <div class="card">
+          <div class="cad"><img src="media/cad-v22-lid.png" alt="CAD of the version 2.2 lid, underside engraved By The Wild Kratts"></div>
+          <div class="ver">V2.2</div>
+          <h4>Refined lid</h4>
+          <p>Recessed lid panels with the team name engraved, plus wiring openings between the bays.</p>
+        </div>
+        <div class="card">
+          <div class="cad"><img src="media/cad-final.png" alt="CAD of the final design with servo and peg adapter on the outside wall"></div>
+          <div class="ver">FINAL</div>
+          <h4>Compact and handheld</h4>
+          <p>Servo mounted on the outside wall to drive the peg adapter, with rounded edges and an engraved lid.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="stack" style="gap: 10px; margin-bottom: 28px">
+        <div class="label">Inside the build</div>
+        <h3>Parts, electronics and assembly</h3>
+      </div>
+      <div class="build">
+        <div class="stack">
+          <div class="adapter">
+            <div class="cad big"><img src="media/cad-adapter.png" alt="CAD render of the tuning peg adapter, angled view"></div>
+            <div class="cad small"><img src="media/cad-adapter-front.png" alt="Tuning peg adapter, front view"></div>
+            <div class="cad small"><img src="media/cad-adapter-bottom.png" alt="Tuning peg adapter, bottom view"></div>
+          </div>
+          <h4 style="font-size: 22px">Tuning peg adapter</h4>
+          <p>The part that connects the servo to the guitar. This small 3D-printed coupler fits onto the servo and grips the tuning key, so the servo can turn the peg directly. It went through several printed versions (V1–V4 and the final "AT" design) before it fit reliably.</p>
+        </div>
+        <div class="grid4">
+          <figure style="margin: 0"><div class="media"><img src="media/autotuner-v1-pico.jpg" alt="Raspberry Pi Pico on a breadboard inside the purple V1 shell" style="object-position: 50% 70%"></div><figcaption class="caption">Pico on a breadboard, V1 shell</figcaption></figure>
+          <figure style="margin: 0"><div class="media"><img src="media/autotuner-servo-fit.jpg" alt="Servo and peg adapter fitted to a white printed shell" style="object-position: 30% 50%"></div><figcaption class="caption">Servo and adapter test fit</figcaption></figure>
+          <figure style="margin: 0"><div class="media"><img src="media/autotuner-final-servo.jpg" alt="Final version: servo mounted on the shell with the peg adapter" style="object-position: 50% 40%"></div><figcaption class="caption">Final: servo on the side wall</figcaption></figure>
+          <figure style="margin: 0"><div class="media"><img src="media/autotuner-final-battery.jpg" alt="Final version: rechargeable AA battery pack on the back"></div><figcaption class="caption">Final: rechargeable battery pack</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="project" id="gokart">
+  <div class="wrap">
+    <div class="split">
+      <div class="stack">
+        <div class="label">Project 02 · Team build · Summer 2026</div>
+        <h2>Custom Go-Kart</h2>
+        <p class="lede">A ride-on electric go-kart built by our team from aluminum tubing and polycarbonate, and driven with a gaming steering wheel.</p>
+        <dl class="specs">
+          <div><dt>FRAME</dt><dd>Aluminum box tube with bolted corner gussets</dd></div>
+          <div><dt>DECK</dt><dd>Clear polycarbonate panels over the electronics</dd></div>
+          <div><dt>DRIVE</dt><dd>Two geared electric motors on the rear wheels, casters up front</dd></div>
+          <div><dt>CONTROLS</dt><dd>Gaming steering wheel as the driver input</dd></div>
+          <div><dt>PNEUMATICS</dt><dd>Air compressor and tank driving a high/low gear shift</dd></div>
+          <div><dt>LIGHTING</dt><dd>LED underglow</dd></div>
+        </dl>
+        <div class="callout">
+          <div class="label">My role</div>
+          <p>Head Project Lead: kept the team on task and made sure everyone completed their work. My own technical focus was the go-kart's electrical and controls systems.</p>
+        </div>
+      </div>
+      <div class="stack" style="gap: 16px">
+        <figure style="margin: 0">
+          <div class="media hero-photo"><img src="media/gokart-final.jpg" alt="Finished go-kart with seat, steering wheel and aluminum frame" style="object-position: 50% 62%"></div>
+          <figcaption class="caption">FINAL VERSION</figcaption>
+        </figure>
+        <div class="pair">
+          <figure style="margin: 0">
+            <div class="media"><video src="media/gokart-wheel.mp4" poster="media/gokart-wheel.jpg" autoplay muted loop playsinline aria-label="Video: go-kart wheels spinning, controlled by a gaming steering wheel"></video></div>
+            <figcaption class="caption">DEMO · Wheels driven from the steering wheel</figcaption>
+          </figure>
+          <figure style="margin: 0">
+            <div class="media"><img src="media/gokart-leds.jpg" alt="Go-kart chassis lit by blue LED underglow in a dark room"></div>
+            <figcaption class="caption">LED underglow test</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="head-row">
+        <div class="stack" style="gap: 10px">
+          <div class="label">Build process</div>
+          <h3>From bare frame to first drive</h3>
+        </div>
+        <p>The kart started as an open aluminum frame on the shop table. From there the team mounted the motors, wired the electronics under a clear deck, and tested the drive before final assembly.</p>
+      </div>
+      <div class="steps">
+        <figure style="margin: 0"><div class="media"><img src="media/gokart-battery.jpg" alt="Connecting the battery on the early go-kart frame" style="object-position: 60% 50%"></div><figcaption class="caption">1 · Connecting the battery</figcaption></figure>
+        <figure style="margin: 0"><div class="media"><video src="media/gokart-motors.mp4" poster="media/gokart-motors.jpg" autoplay muted loop playsinline aria-label="Video: drive motors turning on for the first time"></video></div><figcaption class="caption">2 · Motors' first power-on</figcaption></figure>
+        <figure style="margin: 0"><div class="media"><img src="media/gokart-wiring.jpg" alt="Wiring and pneumatics in the go-kart's electronics bay" style="object-position: 55% 45%"></div><figcaption class="caption">3 · Wiring and pneumatics</figcaption></figure>
+      </div>
+      <div class="split" style="margin-top: 16px; align-items: start">
+        <div class="callout" style="justify-content: center">
+          <div class="label">Biggest challenge</div>
+          <p style="font-size: 17px">Learning how to wire and set up a pneumatic system that shifts the drivetrain between a high gear and a low gear.</p>
+        </div>
+        <figure style="margin: 0">
+          <div class="media" style="aspect-ratio: 16 / 10"><img src="media/gokart-corner.jpg" alt="Finished go-kart from the corner, showing seat, steering wheel and compressor" style="object-position: 55% 58%"></div>
+          <figcaption class="caption">4 · Finished kart with seat, steering wheel and compressor</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <span>Andrew Gonzalez · Mechanical Engineering, Northeastern University</span>
+    <a href="mailto:gonzalez.a4@northeastern.edu">gonzalez.a4@northeastern.edu</a>
+  </div>
+</footer>
+
+</body>
+</html>
